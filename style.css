@@ -27,32 +27,31 @@ p { margin: 0; }
 }
 .sprung:focus { top: var(--space-3); }
 
-/* Kopf: Marke und Sprungleiste. Telefon: Leiste einzeilig und waagerecht scrollbar */
+/* Kopf: Marke und Sprungleiste. Telefon: Leiste bricht um, alle Einträge sichtbar (05.12.2026); ab 720 px einzeilig */
 .kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); padding: var(--space-4) 0 var(--space-2); }
 .marke {
   display: inline-flex; align-items: center; gap: var(--space-3); margin: 0; min-height: var(--tap);
   font-size: var(--text-xl); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--accent-fill); text-decoration: none;
 }
 .marke img { width: 32px; height: 32px; flex: none; }
-.leiste { width: 100%; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-.leiste::-webkit-scrollbar { display: none; }
+.leiste { width: 100%; }
 .leiste ul {
-  display: flex; gap: var(--space-1); width: max-content; list-style: none; margin: 0; padding: var(--space-1);
-  border-radius: var(--radius-pill); background: var(--surface-strong); border: 1px solid var(--border); box-shadow: var(--shadow);
+  display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; margin: 0; padding: var(--space-1);
+  border-radius: var(--radius); background: var(--surface-strong); border: 1px solid var(--border); box-shadow: var(--shadow);
 }
 .leiste a {
   display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-pill);
   color: var(--text); font-size: var(--text-s); font-weight: 500; white-space: nowrap; text-decoration: none; transition: background .2s, color .2s;
 }
 .leiste a:hover { background: rgba(124, 58, 237, 0.08); color: var(--accent-ink); }
-.leiste a:focus-visible { outline-offset: -2px; }  /* Rahmen bleibt im scrollenden Bereich sichtbar */
+.leiste a:focus-visible { outline-offset: -2px; }
 
 /* Einstieg */
 /* min-width 0 und Silbentrennung: „Ratsentscheidungen“ passt auch bei 320 px ohne waagerechtes Scrollen */
 .einstieg > * { min-width: 0; }
 .einstieg { display: grid; gap: var(--space-6); align-items: center; padding: var(--space-6) 0 var(--space-5); }
 .einstieg h1 { hyphens: auto; overflow-wrap: break-word; margin: 0 0 var(--space-4); font-size: var(--text-3xl); line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; }
-.einstieg-lead { font-size: var(--text-l); color: var(--text-muted); max-width: 40em; }
+.einstieg-lead { font-size: var(--text-l); font-weight: 500; color: var(--text-lead); max-width: 40em; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
 .knopf {
   display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-5); border-radius: var(--radius-s);
@@ -187,6 +186,7 @@ p { margin: 0; }
 @media (min-width: 720px) {
   .kopf { padding-top: var(--space-5); }
   .leiste { width: auto; }
+  .leiste ul { flex-wrap: nowrap; border-radius: var(--radius-pill); }
   .marke { font-size: 22px; }
   .marke img { width: 36px; height: 36px; }
   .karten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
