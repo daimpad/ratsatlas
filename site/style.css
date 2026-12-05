@@ -15,7 +15,8 @@ h1, h2, h3 { letter-spacing: -0.02em; line-height: var(--leading-tight); text-wr
 h3 { font-size: var(--text-xl); margin: 0; }
 p { margin: 0; }
 
-.kopf, .inhalt, .fuss { width: min(var(--content), calc(100% - 2 * var(--space-4))); margin: 0 auto; }
+/* Seitenrand: Telefon 24 px, damit Text nicht am Rand steht */
+.kopf, .inhalt, .fuss { width: min(var(--content), calc(100% - 2 * var(--space-5))); margin: 0 auto; }
 .inhalt { flex: 1; }
 
 /* Sprungmarke für Tastatur und Bildschirmleser */
@@ -47,8 +48,10 @@ p { margin: 0; }
 .leiste a:focus-visible { outline-offset: -2px; }  /* Rahmen bleibt im scrollenden Bereich sichtbar */
 
 /* Einstieg */
+/* min-width 0 und Silbentrennung: „Ratsentscheidungen“ passt auch bei 320 px ohne waagerechtes Scrollen */
+.einstieg > * { min-width: 0; }
 .einstieg { display: grid; gap: var(--space-6); align-items: center; padding: var(--space-6) 0 var(--space-5); }
-.einstieg h1 { margin: 0 0 var(--space-4); font-size: var(--text-3xl); line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; }
+.einstieg h1 { hyphens: auto; overflow-wrap: break-word; margin: 0 0 var(--space-4); font-size: var(--text-3xl); line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; }
 .einstieg-lead { font-size: var(--text-l); color: var(--text-muted); max-width: 40em; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
 .knopf {
@@ -65,7 +68,10 @@ p { margin: 0; }
 /* Abschnitte */
 .abschnitt { padding: var(--space-7) 0 0; }
 .abschnitt h2 { margin: 0 0 var(--space-3); font-size: var(--text-2xl); }
-.abschnitt-lead { margin-bottom: var(--space-5); max-width: 46em; font-size: var(--text-l); color: var(--text-muted); }
+.abschnitt-lead {
+  margin-bottom: var(--space-6); max-width: 44em; font-size: clamp(var(--text-l), 1.9vw, 22px); line-height: 1.5;
+  font-weight: 500; letter-spacing: -0.01em; color: var(--text-lead);
+}
 
 /* Karten (Motivation, Mitwirkung) */
 .karten { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
@@ -224,4 +230,104 @@ p { margin: 0; }
   .kachel, .knopf, .leiste a, .knopf-pfeil { transition: none; }
   .kachel-link:hover, .kachel-link:focus-within, .knopf:hover,
   .kachel-link:hover .knopf-pfeil, .kachel-link:focus-within .knopf-pfeil { transform: none; }
+}
+
+/* Bänder über die volle Inhaltsbreite (Motivation, Mitwirkung, Grundsätze), je mit eigener Bildsprache */
+.band { border-radius: calc(var(--radius) + 8px); }
+
+/* 1 · Vom Stapel zur Karte: helles Glas mit Punktraster */
+.band-stapel {
+  display: grid; gap: var(--space-5); padding: var(--space-5) var(--space-4);
+  background-image: radial-gradient(rgba(124, 58, 237, 0.10) 1.2px, transparent 1.2px);
+  background-size: 22px 22px; background-color: var(--surface-strong);
+}
+.stapel-bild { margin: 0; }
+.stapel-bild svg { display: block; width: 100%; height: auto; }
+.kennzahlen { display: grid; gap: var(--space-3); margin: 0; }
+.kennzahlen div { display: flex; flex-direction: column-reverse; padding: var(--space-4) var(--space-5); border-radius: var(--radius); background: #fff; border: 1px solid var(--border-alt); }
+.kennzahlen dt { color: var(--text-muted); font-size: var(--text-s); font-weight: 500; }
+.kennzahlen dd { margin: 0; font-size: clamp(32px, 4.4vw, 48px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.band-quelle { font-size: var(--text-xs); color: var(--text-muted); }
+.band-aussagen { list-style: none; margin: 0; padding: var(--space-4) 0 0; border-top: 1px solid var(--line); display: grid; gap: var(--space-4); }
+.band-aussagen li { display: flex; gap: var(--space-3); align-items: flex-start; }
+.band-aussagen p { color: var(--text-muted); }
+.band-aussagen strong { color: var(--text); }
+
+/* 2 · Wege als Prozesslinie: violetter Verlauf, weiße Schrift; Telefon senkrecht */
+.band-wege {
+  position: relative; overflow: hidden; padding: var(--space-6) var(--space-4); color: #fff;
+  background: radial-gradient(120% 140% at 0% 0%, #8b5cf6 0%, transparent 55%), linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+  box-shadow: 0 18px 48px rgba(76, 29, 149, 0.32);
+}
+.band-wege::after {   /* feine Kreise als Hintergrundmotiv */
+  content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 0 0 60px rgba(255, 255, 255, 0.03), 0 0 0 120px rgba(255, 255, 255, 0.02);
+  pointer-events: none;
+}
+.wege { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); }
+.wege::before {   /* die Linie */
+  content: ""; position: absolute; left: 31px; top: 32px; bottom: 32px; width: 2px;
+  background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.25));
+}
+.weg { position: relative; display: grid; gap: var(--space-2); padding-left: calc(64px + var(--space-4)); }
+.weg-punkt {
+  position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.18), 0 8px 20px rgba(30, 10, 70, 0.35);
+}
+.weg-punkt svg { width: 28px; height: 28px; fill: none; stroke: #6d28d9; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.weg h3 { font-size: var(--text-l); padding-top: var(--space-2); }
+.weg p { color: rgba(255, 255, 255, 0.86); font-size: var(--text-s); }
+.weg-knopf {
+  justify-self: start; display: inline-flex; align-items: center; min-height: var(--tap); margin-top: var(--space-2); padding: 0 var(--space-4);
+  border-radius: var(--radius-pill); background: #fff; color: #5b21b6; font-size: var(--text-s); font-weight: 600; text-decoration: none;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.weg-knopf:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(30, 10, 70, 0.35); }
+.band-wege :focus-visible { outline-color: #fff; }
+
+/* 3 · Datenblatt: weißes Glas mit feinem Raster, Kennwert je Grundsatz */
+.band-datenblatt {
+  margin: 0; padding: var(--space-2) var(--space-4); display: grid;
+  background-image: linear-gradient(rgba(15,15,20,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(15,15,20,.04) 1px, transparent 1px);
+  background-size: 24px 24px; background-color: var(--surface-strong);
+}
+.wert { display: grid; grid-template-columns: 96px 1fr; gap: 0 var(--space-4); padding: var(--space-5) 0; border-top: 1px solid var(--line); }
+.wert:first-child { border-top: 0; }
+.wert dd { margin: 0; }
+.wert-zahl { grid-row: 1 / span 3; font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--accent-ink); }
+.wert dt { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-l); font-weight: 700; letter-spacing: -0.01em; order: 2; }
+.wert dt svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--accent-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wert-was { order: 1; color: var(--text-muted); font-size: var(--text-s); }
+.wert-mehr { order: 3; font-size: var(--text-s); }
+.wert-mehr summary { display: inline-flex; align-items: center; min-height: var(--tap); cursor: pointer; color: var(--accent-ink); font-weight: 600; }
+.wert-mehr p { color: var(--text-muted); }
+
+@media (min-width: 720px) {
+  .band-stapel { padding: var(--space-6); }
+  .kennzahlen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .band-aussagen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .band-wege { padding: var(--space-7) var(--space-6); }
+}
+@media (min-width: 1000px) {
+  .wege { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+  .wege::before { left: 32px; right: calc(25% - 32px); top: 31px; bottom: auto; width: auto; height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,.7), rgba(255,255,255,.25)); }
+  .weg { padding: calc(64px + var(--space-4)) 0 0; align-content: start; }
+  .weg h3 { padding-top: 0; }
+  .band-datenblatt { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: var(--space-6) var(--space-4); }
+  .wert { grid-template-columns: 1fr; align-content: start; gap: var(--space-2); padding: 0 var(--space-4); border-top: 0; border-left: 1px solid var(--line); }
+  .wert:first-child { border-left: 0; }
+  .wert-zahl { grid-row: auto; order: 0; font-size: 52px; }
+  .wert-was { min-height: 4.8em; }
+  .wert dt { padding-top: var(--space-3); border-top: 2px solid var(--accent-soft); }
+}
+@media (prefers-reduced-motion: reduce) { .weg-knopf { transition: none; } .weg-knopf:hover { transform: none; } }
+/* Telefon: Kennwert über dem Text; Kennzahlen kompakt als Zeilen */
+@media (max-width: 719px) {
+  .wert { grid-template-columns: 1fr; gap: var(--space-1); }
+  .wert-zahl { grid-row: auto; order: 0; font-size: 36px; }
+  .kennzahlen { gap: 0; border-radius: var(--radius); background: #fff; border: 1px solid var(--border-alt); }
+  .kennzahlen div { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: var(--space-3); border: 0; border-radius: 0; background: none; padding: var(--space-3) var(--space-4); }
+  .kennzahlen div + div { border-top: 1px solid var(--line); }
+  .kennzahlen dd { font-size: 30px; }
 }

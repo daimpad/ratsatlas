@@ -29,6 +29,7 @@ ratsatlas/
 ├── scripts/
 │   ├── kacheln.py         schreibt Kacheln und JSON-LD; --pruefen für CI
 │   ├── sitemap.py         schreibt sitemap.xml mit lastmod aus der Git-Historie (im Workflow)
+│   ├── kennzahlen.py      schreibt die Kennzahlen der Startseite aus den Daten der Ratsatlanten (im Workflow)
 │   ├── og_bild.py         erzeugt site/og-image.png aus og-bild.html (von Hand, Playwright)
 │   ├── indexnow.py        meldet geänderte Seiten an IndexNow (im Workflow nach dem Deploy)
 │   └── live_pruefen.sh    prüft die ausgelieferte Seite
@@ -70,6 +71,17 @@ Maßsystem in `tokens.css`: Schriftskala mit sieben Stufen (`--text-xs` bis `--t
 
 `python3 scripts/kacheln.py --pruefen` endet mit Fehlercode 1, wenn das HTML nicht zur Liste passt. Es prüft außerdem in `index.html`, `datenschutz.html` und `404.html`, dass Links auf andere Seiten (andere Domains und Stadt-Subdomains) mit `target="_blank" rel="noopener"` in einem neuen Tab öffnen; Sprunglinks, eigene Seiten von ratsatlas.de und `mailto:` bleiben im selben Tab.
 
+## Kennzahlen aus den Ratsatlanten
+
+`scripts/kennzahlen.py` (nur Standardbibliothek, Entscheidung 05.12.2026) ersetzt im Abschnitt „Öffentlichkeit braucht Übersicht“ den Inhalt zwischen `kennzahlen:anfang/ende`. Es liest je Stadt mit Status `online` die Dateien `<url>/data/export/<id>/suche.json` und `index.json` der Instanz und summiert:
+
+- Vorlagen: Zeilen in `suche.json` (eine je Vorlage)
+- davon mit Ortsbezug: Zeilen, deren Gebiet ein Stadtteil oder Stadtbezirk ist (nicht `ohne:<Jahr>`); teils abgeleitet
+- Gremien: Einträge der Gremienliste in `suche.json`
+- Stand: ältestes `meta.generated_at` der Städte (Datum in deutscher Zeit)
+
+Der Workflow ruft es vor der Auslieferung auf (Branch `deploy` und GitHub Pages), auch täglich um 05:41 UTC. Ist eine Instanz nicht erreichbar oder passt ein Format nicht, bleibt der Block mit seinem älteren Stand stehen (Warnung, kein Abbruch). `--quelle ORDNER` liest `<id>-suche.json` und `<id>-index.json` aus Dateien, `--trocken` schreibt nichts. Die Anfragen gehen von GitHub Actions an die eigenen Instanzen; Besucher:innen der Startseite laden nichts nach.
+
 ## Sicherheit und Datenschutz
 
 Content-Security-Policy, als `<meta>` in jeder Seite und als Kopfzeile aus `.htaccess` (dort zusätzlich `frame-ancestors 'none'`):
@@ -88,7 +100,7 @@ Keine Cookies, kein lokaler Speicher, keine Anfragen an fremde Server. Die Daten
 | Datei | Auslöser | Jobs |
 |---|---|---|
 | `pruefen.yml` | Pull Request | `kacheln`: `scripts/kacheln.py --pruefen` |
-| `veroeffentlichen.yml` | Push auf `main`, manuell | `pruefen` → `deploy` (Sitemap mit `lastmod`, neuer Commit auf dem Branch `deploy`, mit `.htaccess` und `version.txt`) und `pages` (GitHub Pages aus `site/`, ohne `.htaccess`, jede Seite mit `noindex`) |
+| `veroeffentlichen.yml` | Push auf `main`, täglich 05:41 UTC, manuell | `pruefen` → `deploy` (Sitemap mit `lastmod`, Kennzahlen, neuer Commit auf dem Branch `deploy`, mit `.htaccess` und `version.txt`) und `pages` (GitHub Pages aus `site/`, ohne `.htaccess`, jede Seite mit `noindex`) |
 | `live.yml` | manuell | `scripts/live_pruefen.sh https://ratsatlas.de` (auch: Stand von `version.txt` = Branch `deploy`), Ergebnis in der Zusammenfassung des Laufs |
 
 Alle Actions sind auf Commit-Hashes festgelegt; Schreibrechte gelten nur in den Jobs, die sie brauchen.
