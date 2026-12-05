@@ -22,7 +22,7 @@
 
 <br>
 
-<a href="https://ratsatlas.de"><img src="docs/startseite.webp" width="860" alt="Startseite ratsatlas.de: Überschrift „Ratsentscheidungen vor der eigenen Haustür“, Einleitung, Schaltflächen „Städte ansehen“ und „Mitwirken“ und eine stilisierte Stadtkarte mit Ortsmarken über einer Zeitleiste"></a>
+<a href="https://ratsatlas.de"><img src="docs/startseite.webp" width="860" alt="Startseite ratsatlas.de: Überschrift „Was Rat und Bezirksvertretungen beraten“, Einleitung, Schaltflächen „Städte ansehen“ und „Mitwirken“ und eine stilisierte Stadtkarte mit Ortsmarken über einer Zeitleiste"></a>
 
 </div>
 
