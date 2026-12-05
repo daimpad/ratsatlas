@@ -1,4 +1,6 @@
-# Startseite ratsatlas.de veröffentlichen: bei jedem Push auf main und auf Knopfdruck.
+# Startseite ratsatlas.de veröffentlichen: bei jedem Push auf main, täglich (Kennzahlen) und auf Knopfdruck.
+# Kennzahlen im Abschnitt „Öffentlichkeit braucht Übersicht“ entstehen beim Bau aus den Daten der Ratsatlanten
+# (scripts/kennzahlen.py, Entscheidung 05.12.2026); ist eine Instanz nicht erreichbar, bleiben die alten Werte stehen.
 # 1. prüfen: Kacheln in site/index.html entsprechen staedte.json
 # 2. deploy: site/ plus deploy/htaccess (als .htaccess) und version.txt als neuer Commit auf dem Branch deploy
 #    (fortlaufende Historie, kein Force-Push: der Plesk-Webhook ruft nur ab, wenn der neue Stand an den
@@ -10,6 +12,8 @@ name: Seite veröffentlichen
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "41 5 * * *"   # nach den nächtlichen Läufen von Bonn, Köln und Wuppertal
   workflow_dispatch:
 
 # Lesen als Vorgabe, Schreiben nur, wo ein Job es braucht
@@ -39,6 +43,8 @@ jobs:
           fetch-depth: 0   # volle Historie für lastmod in der Sitemap
       - name: Sitemap mit Änderungsdatum
         run: python3 scripts/sitemap.py
+      - name: Kennzahlen aus den Ratsatlanten
+        run: python3 scripts/kennzahlen.py
       - name: Branch deploy fortschreiben
         id: deploy
         env:
@@ -87,6 +93,8 @@ jobs:
           fetch-depth: 0
       - name: Sitemap mit Änderungsdatum
         run: python3 scripts/sitemap.py
+      - name: Kennzahlen aus den Ratsatlanten
+        run: python3 scripts/kennzahlen.py
       # Ausweichadresse nicht indexieren: Kopie von site/ mit noindex in jeder HTML-Seite
       - name: Kopie für GitHub Pages (noindex)
         run: |
