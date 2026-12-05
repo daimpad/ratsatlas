@@ -225,29 +225,64 @@
       <!-- kacheln:ende -->
     </section>
 
-    <!-- 4 · Motivation -->
+    <!-- 4 · Motivation: Band „Vom Stapel zur Karte“ mit Kennzahlen (scripts/kennzahlen.py) -->
     <section class="abschnitt" id="motivation" aria-labelledby="motivation-titel">
       <h2 id="motivation-titel">Öffentlichkeit braucht Übersicht</h2>
       <p class="abschnitt-lead">Kommunale Entscheidungen prägen den Alltag: Schulwege, Plätze, Radwege, Bebauung, Grünflächen. Die Unterlagen dazu sind öffentlich. Ihr Verständnis erfordert dennoch viel Zeit und Vorwissen.</p>
-      <ul class="karten karten-3">
-        <li class="karte glass">
-          <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M4 7v14h11"/></svg>
-          <h3>Öffentlich heißt noch nicht zugänglich</h3>
-          <p>Vorlagen verteilen sich auf viele Sitzungen, Gremien und PDF-Dokumente. Die Suche nach Planungen in der eigenen Straße kostet oft Stunden.</p>
-        </li>
-        <li class="karte glass">
-          <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5c-4 0-7 3-7 6.8C5 14.6 12 21 12 21s7-6.4 7-11.7c0-3.8-3-6.8-7-6.8z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <h3>Entscheidungen haben einen Ort</h3>
-          <p>Fast jede Vorlage betrifft einen konkreten Ort. Die Karte macht Beratungen in der Nachbarschaft sichtbar, ebenso in anderen Stadtteilen.</p>
-        </li>
-        <li class="karte glass">
-          <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h11v8H9l-4 3.5V13H4z"/><path d="M15 9h5v8h-1v3l-3.5-3H11v-2"/></svg>
-          <h3>Nachvollziehbarkeit als Grundlage der Teilhabe</h3>
-          <p>Kenntnis der Beratungen ermöglicht Information, Nachfrage und Mitsprache: in Bürgersprechstunden, Bezirksvertretungen, Initiativen oder im Gespräch mit Ratsmitgliedern. Der Ratsatlas bietet dafür eine verlässliche Grundlage.</p>
-        </li>
-      </ul>
+      <div class="band band-stapel glass">
+        <figure class="stapel-bild">
+          <!-- Links: Unterlagen ohne Ordnung; Mitte: Ratsatlas; rechts: Stadt mit verorteten Vorlagen (dekorativ, keine Geodaten) -->
+          <svg viewBox="0 0 960 300" role="img" aria-labelledby="stapel-bildtitel">
+            <title id="stapel-bildtitel">Verstreute Unterlagen aus Sitzungen und Gremien werden im Ratsatlas zu einer Karte mit verorteten Vorlagen geordnet.</title>
+            <defs>
+              <linearGradient id="st-cta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+              <linearGradient id="st-flaeche" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ede9fe"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient>
+              <filter id="st-schatten" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f0f14" flood-opacity=".10"/></filter>
+            </defs>
+            <!-- Stapel -->
+            <g filter="url(#st-schatten)" font-family="Inter, sans-serif" font-size="13" fill="#5a5a68">
+              <g transform="translate(40 150) rotate(-14)"><rect x="0" y="-70" width="150" height="190" rx="8" fill="#fff" stroke="#e4e4ec"/><rect x="16" y="-50" width="80" height="8" rx="4" fill="#d8d8e2"/><rect x="16" y="-32" width="118" height="6" rx="3" fill="#ececf2"/><rect x="16" y="-20" width="104" height="6" rx="3" fill="#ececf2"/><rect x="16" y="-8" width="112" height="6" rx="3" fill="#ececf2"/></g>
+              <g transform="translate(110 70) rotate(9)"><rect x="0" y="0" width="150" height="190" rx="8" fill="#fff" stroke="#e4e4ec"/><text x="16" y="72" font-weight="700" fill="#0f0f14">Anlage 4.pdf</text><rect x="16" y="88" width="118" height="6" rx="3" fill="#ececf2"/><rect x="16" y="100" width="96" height="6" rx="3" fill="#ececf2"/><rect x="16" y="112" width="110" height="6" rx="3" fill="#ececf2"/><rect x="16" y="124" width="70" height="6" rx="3" fill="#ececf2"/></g>
+              <g transform="translate(20 10) rotate(-4)"><rect x="0" y="0" width="170" height="64" rx="10" fill="#fff" stroke="#e4e4ec"/><text x="16" y="27" font-weight="700" fill="#0f0f14">Drucksache 262333</text><text x="16" y="47">Beratungsfolge: 4 Gremien</text></g>
+              <g transform="translate(150 196) rotate(6)"><rect x="0" y="0" width="160" height="60" rx="10" fill="#fff" stroke="#e4e4ec"/><text x="16" y="26" font-weight="700" fill="#0f0f14">TOP 7.3</text><text x="16" y="45">Bezirksvertretung</text></g>
+              <g transform="translate(16 214) rotate(-8)"><rect x="0" y="0" width="128" height="52" rx="10" fill="#fff" stroke="#e4e4ec"/><text x="14" y="22" font-weight="700" fill="#0f0f14">Sitzung 18:00</text><text x="14" y="40">Ausschuss</text></g>
+            </g>
+            <!-- Übergang -->
+            <g transform="translate(380 150)">
+              <path d="M-40 0h60" stroke="#c4b5fd" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+              <circle cx="60" cy="0" r="40" fill="url(#st-cta)"/>
+              <text x="60" y="8" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="24" fill="#fff" letter-spacing="-1">RA</text>
+              <path d="M100 0h70" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round"/>
+              <path d="M160 -9l12 9-12 9" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- Karte -->
+            <g transform="translate(600 24)">
+              <path d="M58 52 L104 20 L150 34 L196 8 L250 26 L292 22 L318 64 L344 92 L330 138 L348 176 L312 206 L282 244 L232 236 L186 258 L140 240 L92 248 L62 210 L22 188 L30 146 L12 104 L40 82z" fill="url(#st-flaeche)" stroke="#a78bfa" stroke-width="2"/>
+              <path d="M90 60 C150 110 180 150 170 248" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/>
+              <path d="M30 150 C120 140 220 120 336 150" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+              <path d="M200 20 C210 90 240 160 300 220" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+              <g fill="#7c3aed" stroke="#fff" stroke-width="2">
+                <circle cx="120" cy="96" r="7"/><circle cx="168" cy="140" r="9"/><circle cx="236" cy="104" r="7"/><circle cx="262" cy="184" r="7"/><circle cx="96" cy="176" r="7"/><circle cx="196" cy="206" r="6"/><circle cx="298" cy="120" r="6"/><circle cx="148" cy="62" r="6"/>
+              </g>
+              <circle cx="168" cy="140" r="18" fill="none" stroke="#7c3aed" stroke-width="2" opacity=".35"/>
+            </g>
+          </svg>
+        </figure>
+        <!-- kennzahlen:anfang (erzeugt von scripts/kennzahlen.py beim Bau; nicht von Hand ändern) -->
+        <dl class="kennzahlen">
+          <div><dt>Vorlagen</dt><dd>77.830</dd></div>
+          <div><dt>davon mit Ortsbezug</dt><dd>44.533</dd></div>
+          <div><dt>Gremien</dt><dd>185</dd></div>
+        </dl>
+        <p class="band-quelle">Bonn, Köln und Wuppertal zusammen; Stand der Daten 04.12.2026, aus den Exporten der drei Ratsatlanten. Ortsbezug teils abgeleitet.</p>
+        <!-- kennzahlen:ende -->
+        <ul class="band-aussagen">
+          <li><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M4 7v14h11"/></svg><p><strong>Öffentlich heißt noch nicht zugänglich.</strong> Vorlagen verteilen sich auf viele Sitzungen, Gremien und PDF-Dokumente.</p></li>
+          <li><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5c-4 0-7 3-7 6.8C5 14.6 12 21 12 21s7-6.4 7-11.7c0-3.8-3-6.8-7-6.8z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><strong>Entscheidungen haben einen Ort.</strong> Die Karte macht Beratungen in der Nachbarschaft sichtbar.</p></li>
+          <li><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h11v8H9l-4 3.5V13H4z"/><path d="M15 9h5v8h-1v3l-3.5-3H11v-2"/></svg><p><strong>Nachvollziehbarkeit ermöglicht Teilhabe.</strong> Wer die Beratungen kennt, kann nachfragen und mitsprechen.</p></li>
+        </ul>
+      </div>
     </section>
-
     <!-- 5 · Vorgehen -->
     <section class="abschnitt" id="vorgehen" aria-labelledby="vorgehen-titel">
       <h2 id="vorgehen-titel">Von der Vorlage zur Karte</h2>
@@ -272,65 +307,76 @@
       </ol>
     </section>
 
-    <!-- 6 · Mitwirkung -->
+    <!-- 6 · Mitwirkung: vier Wege als Stationen einer Linie -->
     <section class="abschnitt" id="mitwirkung" aria-labelledby="mitwirkung-titel">
       <h2 id="mitwirkung-titel">Mitwirkung</h2>
       <p class="abschnitt-lead">Der Ratsatlas lebt von Aufmerksamkeit, Hinweisen und Beiträgen aus der Stadtgesellschaft. Vier Wege stehen offen.</p>
-      <ul class="karten">
-        <li class="karte glass">
-          <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
-          <h3>Beratungen verfolgen</h3>
-          <p>Der Ratsatlas Ihrer Stadt zeigt die Vorlagen für den eigenen Stadtteil, für ein Thema oder für ein Gremium und ihren aktuellen Beratungsstand.</p>
-          <p class="karte-links"><a href="https://bonn.ratsatlas.de" target="_blank" rel="noopener">Ratsatlas Bonn öffnen</a></p>
-        </li>
-        <li class="karte glass">
-          <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>
-          <h3>Hinweise geben</h3>
-          <p>Eine falsche Verortung, ein fehlender Ort, ein Fehler in der Darstellung: Jeder Hinweis verbessert die Grundlage für alle.</p>
-          <p class="karte-links"><a href="mailto:damian.paderta@oknrw.de?subject=Hinweis%20zum%20Ratsatlas">Hinweis per E-Mail</a> <a href="https://github.com/daimpad/ratsatlas/issues/new" target="_blank" rel="noopener">Hinweis auf GitHub</a></p>
-        </li>
-        <li class="karte glass">
-          <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M5 21V10l4-3 4 3v11"/><path d="M13 21V6l4-3 4 3v15"/><path d="M8 13h2M8 16h2M16 9h2M16 12h2M16 15h2"/></svg>
-          <h3>Eine Stadt anregen</h3>
-          <p>Viele Kommunen veröffentlichen ihre Ratsunterlagen über eine offene Schnittstelle. Anregungen für weitere Städte und Kontakte zu Initiativen vor Ort sind willkommen.</p>
-          <p class="karte-links"><a href="mailto:damian.paderta@oknrw.de?subject=Anregung%20f%C3%BCr%20eine%20Stadt%20im%20Ratsatlas">Anregung per E-Mail</a> <a href="https://github.com/daimpad/ratsatlas/issues/new" target="_blank" rel="noopener">Anregung auf GitHub</a></p>
-        </li>
-        <li class="karte glass">
-          <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg>
-          <h3>Mitentwickeln</h3>
-          <p>Quellcode und Gestaltung stehen unter freier Lizenz. Beiträge zu Verortung, Barrierefreiheit, Texten und Technik sind willkommen.</p>
-          <p class="karte-links"><a href="https://github.com/daimpad/ratsatlas" target="_blank" rel="noopener">Quellcode auf GitHub</a></p>
-        </li>
-      </ul>
+      <div class="band band-wege">
+        <ol class="wege">
+          <li class="weg">
+            <span class="weg-punkt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <h3>Beratungen verfolgen</h3>
+            <p>Vorlagen im eigenen Stadtteil, zu einem Thema oder in einem Gremium und ihr Beratungsstand.</p>
+            <a class="weg-knopf" href="https://bonn.ratsatlas.de" target="_blank" rel="noopener">Ratsatlas Bonn öffnen</a>
+          </li>
+          <li class="weg">
+            <span class="weg-punkt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></span>
+            <h3>Hinweise geben</h3>
+            <p>Eine falsche Verortung oder ein Fehler in der Darstellung: Jeder Hinweis verbessert die Grundlage.</p>
+            <a class="weg-knopf" href="mailto:damian.paderta@oknrw.de?subject=Hinweis%20zum%20Ratsatlas">Hinweis per E-Mail</a>
+          </li>
+          <li class="weg">
+            <span class="weg-punkt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M5 21V10l4-3 4 3v11"/><path d="M13 21V6l4-3 4 3v15"/><path d="M8 13h2M8 16h2M16 9h2M16 12h2M16 15h2"/></svg></span>
+            <h3>Eine Stadt anregen</h3>
+            <p>Viele Kommunen bieten eine offene Schnittstelle. Anregungen und Kontakte vor Ort sind willkommen.</p>
+            <a class="weg-knopf" href="mailto:damian.paderta@oknrw.de?subject=Anregung%20f%C3%BCr%20eine%20Stadt%20im%20Ratsatlas">Anregung per E-Mail</a>
+          </li>
+          <li class="weg">
+            <span class="weg-punkt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg></span>
+            <h3>Mitentwickeln</h3>
+            <p>Quellcode und Gestaltung unter freier Lizenz: Beiträge zu Verortung, Texten und Technik.</p>
+            <a class="weg-knopf" href="https://github.com/daimpad/ratsatlas" target="_blank" rel="noopener">Quellcode auf GitHub</a>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <!-- 7 · Grundsätze -->
+    <!-- 7 · Grundsätze: Datenblatt mit einem Kennwert je Grundsatz -->
     <section class="abschnitt" id="grundsaetze" aria-labelledby="grundsaetze-titel">
       <h2 id="grundsaetze-titel">Grundsätze</h2>
-      <dl class="grundsaetze">
-        <div class="grundsatz glass">
-          <dt><svg class="grundsatz-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14.5l2 2 4-4"/></svg>Quellentreue</dt>
-          <dd><strong class="grundsatz-kern">Jede Angabe mit Herkunft.</strong> Jede Angabe stammt aus den Veröffentlichungen der Stadt und verweist auf das Originaldokument. Abgeleitete Angaben tragen eine Kennzeichnung.</dd>
+      <dl class="band band-datenblatt glass">
+        <div class="wert">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14.5l2 2 4-4"/></svg>Quellentreue</dt>
+          <dd class="wert-zahl">100&nbsp;%</dd>
+          <dd class="wert-was">der Angaben mit Verweis auf das Original</dd>
+          <dd class="wert-mehr"><details><summary>Mehr dazu</summary><p>Jede Angabe stammt aus den Veröffentlichungen der Stadt. Abgeleitete Angaben tragen eine Kennzeichnung.</p></details></dd>
         </div>
-        <div class="grundsatz glass">
-          <dt><svg class="grundsatz-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16"/><path d="M8 20h8"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/></svg>Unparteilichkeit</dt>
-          <dd><strong class="grundsatz-kern">Ordnen statt bewerten.</strong> Der Ratsatlas bewertet keine politischen Positionen, Fraktionen oder Entscheidungen. Er ordnet und macht sichtbar.</dd>
+        <div class="wert">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16"/><path d="M8 20h8"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/></svg>Unparteilichkeit</dt>
+          <dd class="wert-zahl">0</dd>
+          <dd class="wert-was">Bewertungen von Positionen, Fraktionen oder Beschlüssen</dd>
+          <dd class="wert-mehr"><details><summary>Mehr dazu</summary><p>Der Ratsatlas ordnet und macht sichtbar. Er bewertet nicht.</p></details></dd>
         </div>
-        <div class="grundsatz glass">
-          <dt><svg class="grundsatz-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/><path d="M12 15v2"/></svg>Offenheit</dt>
-          <dd><strong class="grundsatz-kern">Code, Daten und Prüfungen öffentlich.</strong> Der Quellcode steht unter MIT-Lizenz, die Daten stammen aus offenen Schnittstellen der Städte. Verfahren und Prüfergebnisse sind öffentlich dokumentiert.</dd>
+        <div class="wert">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/><path d="M12 15v2"/></svg>Offenheit</dt>
+          <dd class="wert-zahl">MIT</dd>
+          <dd class="wert-was">Lizenz des Quellcodes, Prüfergebnisse öffentlich</dd>
+          <dd class="wert-mehr"><details><summary>Mehr dazu</summary><p>Die Daten stammen aus offenen Schnittstellen der Städte. Verfahren und Prüfungen sind dokumentiert.</p></details></dd>
         </div>
-        <div class="grundsatz glass">
-          <dt><svg class="grundsatz-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.5 0 2.9.4 4.1 1M21.5 12s-1.2 2.2-3.4 4M12 18.5C6 18.5 2.5 12 2.5 12"/><path d="M9.9 14.1a3 3 0 0 0 4.2-4.2"/><path d="M3 3l18 18"/></svg>Datensparsamkeit</dt>
-          <dd><strong class="grundsatz-kern">Nur das Nötigste.</strong> Keine Cookies, keine Reichweitenmessung, keine Werbung. Anfragen an fremde Server nur auf ausdrückliche Wahl, etwa für eine farbige Karte.</dd>
+        <div class="wert">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.5 0 2.9.4 4.1 1M21.5 12s-1.2 2.2-3.4 4M12 18.5C6 18.5 2.5 12 2.5 12"/><path d="M9.9 14.1a3 3 0 0 0 4.2-4.2"/><path d="M3 3l18 18"/></svg>Datensparsamkeit</dt>
+          <dd class="wert-zahl">0</dd>
+          <dd class="wert-was">Cookies, Reichweitenmessung und Werbung</dd>
+          <dd class="wert-mehr"><details><summary>Mehr dazu</summary><p>Anfragen an fremde Server nur auf ausdrückliche Wahl, etwa für eine farbige Karte.</p></details></dd>
         </div>
-        <div class="grundsatz glass">
-          <dt><svg class="grundsatz-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.6"/><path d="M5 8.5l7 1.5 7-1.5"/><path d="M12 10v4.5"/><path d="M12 14.5L9 21"/><path d="M12 14.5L15 21"/></svg>Barrierearmut</dt>
-          <dd><strong class="grundsatz-kern">Bedienbar ohne Maus.</strong> Gestaltung und Prüfung richten sich nach den Anforderungen der WCAG 2.1 auf Stufe AA: Bedienung per Tastatur, ausreichende Kontraste, Rücksicht auf reduzierte Bewegung.</dd>
+        <div class="wert">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.6"/><path d="M5 8.5l7 1.5 7-1.5"/><path d="M12 10v4.5"/><path d="M12 14.5L9 21"/><path d="M12 14.5L15 21"/></svg>Barrierearmut</dt>
+          <dd class="wert-zahl">AA</dd>
+          <dd class="wert-was">WCAG 2.1 als Maßstab für Gestaltung und Prüfung</dd>
+          <dd class="wert-mehr"><details><summary>Mehr dazu</summary><p>Bedienung per Tastatur, ausreichende Kontraste, Rücksicht auf reduzierte Bewegung.</p></details></dd>
         </div>
       </dl>
     </section>
-
     <!-- 8 · Projekt und Unterstützung -->
     <section class="abschnitt" id="projekt" aria-labelledby="projekt-titel">
       <h2 id="projekt-titel">Projekt und Unterstützung</h2>
