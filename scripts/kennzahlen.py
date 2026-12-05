@@ -77,8 +77,12 @@ def block(vorlagen, mit_ort, gremien, staedte, stand):
         f'  <div><dt>davon mit Ortsbezug</dt><dd>{zahl(mit_ort)}</dd></div>',
         f'  <div><dt>Gremien</dt><dd>{zahl(gremien)}</dd></div>',
         '</dl>',
-        f'<p class="band-quelle">{html.escape(aufzaehlung(staedte))} zusammen; Stand der Daten {stand:%d.%m.%Y}, '
+        # Quellenangabe eingeklappt im Akkordeon „Quelle“ (Entscheidung 05.12.2026)
+        '<details class="band-quelle">',
+        '  <summary>Quelle</summary>',
+        f'  <p>{html.escape(aufzaehlung(staedte))} zusammen; Stand der Daten {stand:%d.%m.%Y}, '
         f'aus den Exporten der {"drei" if len(staedte) == 3 else len(staedte)} Ratsatlanten. Ortsbezug teils abgeleitet.</p>',
+        '</details>',
     ]
     return "\n".join(EINZUG + zeile for zeile in z)
 
