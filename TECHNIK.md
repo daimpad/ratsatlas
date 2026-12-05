@@ -63,9 +63,10 @@ Maßsystem in `tokens.css`: Schriftskala mit sieben Stufen (`--text-xs` bis `--t
 `scripts/kacheln.py` (nur Standardbibliothek) liest `staedte.json`, prüft Pflichtfelder, Status, `https`-Adresse und vorhandene Bilder und ersetzt in `site/index.html` den Inhalt zwischen den Markierungen `kacheln:anfang/ende` und `jsonld:anfang/ende`.
 
 - `online` → Kachel mit Bild, Angaben und Knopf „<Titel> öffnen“; der Knopf ist der einzige Link und deckt die ganze Kachel ab (`.kachel-knopf::after`)
+- `online` mit `"kachel": "halb"` → kleinere Kachel neben weiteren Städten (ab 720 px je halbe Breite) mit Bildschirmfoto, Angaben wie die große Kachel (Status „Online“) und Knopf, der die ganze Kachel abdeckt; seit 05.12.2026 für Köln und Wuppertal
 - `im Aufbau` → Instanz erreichbar, Datenbestand wächst noch: kleinere Kachel wie bei `in Vorbereitung`, aber mit Bildschirmfoto der Instanz (`site/vorschau/<id>.jpg`, 1200 × 630, aus 1440 × 756 px verkleinert), Chip „Bestand im Aufbau“ neben dem Titel und Knopf „<Titel> öffnen“, der die ganze Kachel abdeckt; nicht in `hasPart` des JSON-LD
 - `in Vorbereitung` → kleinere Kachel ohne Link, ab 720 px je halbe Breite, mit der Banderole „Im Aufbau“ oben rechts; die Banderole ist Text hinter der Überschrift (Vorleseprogramme lesen erst den Namen, dann den Status), Kontrast weiß auf `--warn` 5,9:1
-- JSON-LD `WebSite` mit `hasPart` nur für Städte mit Status `online`
+- JSON-LD `WebSite` mit `hasPart` für alle Städte mit Status `online` (auch mit `kachel` „halb“)
 
 `python3 scripts/kacheln.py --pruefen` endet mit Fehlercode 1, wenn das HTML nicht zur Liste passt. Es prüft außerdem in `index.html`, `datenschutz.html` und `404.html`, dass Links auf andere Seiten (andere Domains und Stadt-Subdomains) mit `target="_blank" rel="noopener"` in einem neuen Tab öffnen; Sprunglinks, eigene Seiten von ratsatlas.de und `mailto:` bleiben im selben Tab.
 
